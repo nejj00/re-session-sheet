@@ -40,7 +40,7 @@ public static class SkillCatalog
 		(SkillId.Stealth, SkillCategory.Skill, "Stealth"),
 		(SkillId.Survival, SkillCategory.Skill, "Survival"),
 
-		(SkillId.Hacking, SkillCategory.Knowledge, "Computer"),
+		(SkillId.Hacking, SkillCategory.Knowledge, "Hacking"),
 		(SkillId.Enigmas, SkillCategory.Knowledge, "Enigmas"),
 		(SkillId.Investigation, SkillCategory.Knowledge, "Investigation"),
 		(SkillId.Linguistics, SkillCategory.Knowledge, "Linguistics"),

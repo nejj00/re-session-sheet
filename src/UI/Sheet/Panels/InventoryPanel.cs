@@ -14,8 +14,9 @@ namespace RESessionSheet.UI.Sheet.Panels;
 /// </summary>
 public partial class InventoryPanel : FramedPanel
 {
-	private VBoxContainer _itemsContainer = null!;
+	private InventoryItemList _itemsContainer = null!;
 	private OptionButton _catalogPicker = null!;
+	private ColorRect _dropIndicator = null!;
 
 	private static CharacterSheet Sheet => GameState.Instance.CurrentCharacter!.Sheet;
 	private static IReadOnlyList<ItemDefinition> CatalogItems => GameState.Instance.ItemCatalog.Items;
@@ -42,9 +43,30 @@ public partial class InventoryPanel : FramedPanel
 		};
 		vbox.AddChild(scroll);
 
-		_itemsContainer = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-		_itemsContainer.AddThemeConstantOverride("separation", 4);
+		// Lives permanently in _itemsContainer (RefreshItems skips freeing it) so it survives
+		// list rebuilds; hidden controls take no layout space, so it's a no-op until shown.
+		_dropIndicator = new ColorRect
+		{
+			Color = new Color(0.72f, 0.16f, 0.16f),
+			CustomMinimumSize = new Vector2(0, 3),
+			Visible = false,
+			MouseFilter = MouseFilterEnum.Ignore,
+		};
+
+		_itemsContainer = new InventoryItemList
+		{
+			SizeFlagsHorizontal = SizeFlags.ExpandFill,
+			// Containers default to Ignore, which would make the empty gaps between rows
+			// (and other unclaimed space) invisible to drag-and-drop hit-testing; Stop makes this
+			// container itself a valid drop target there, which is what InventoryItemList relies on
+			// to catch drops that don't land on any particular row control.
+			MouseFilter = MouseFilterEnum.Stop,
+			DropIndicator = _dropIndicator,
+			OnReordered = OnItemReordered,
+		};
+		_itemsContainer.AddThemeConstantOverride("separation", 10);
 		scroll.AddChild(_itemsContainer);
+		_itemsContainer.AddChild(_dropIndicator);
 
 		vbox.AddChild(new HSeparator());
 
@@ -72,7 +94,10 @@ public partial class InventoryPanel : FramedPanel
 	{
 		foreach (Node child in _itemsContainer.GetChildren())
 		{
-			child.QueueFree();
+			if (child != _dropIndicator)
+			{
+				child.QueueFree();
+			}
 		}
 
 		foreach (var item in Sheet.Inventory.Items)
@@ -81,10 +106,35 @@ public partial class InventoryPanel : FramedPanel
 		}
 	}
 
+	public override void _Notification(int what)
+	{
+		if (what == NotificationDragEnd)
+		{
+			_dropIndicator.Visible = false;
+		}
+	}
+
 	private Control BuildItemRow(InventoryItem item)
 	{
 		var row = new HBoxContainer();
 		row.AddThemeConstantOverride("separation", 8);
+		row.CustomMinimumSize = new Vector2(0, 40);
+
+		string? catalogDisplayName = item.CatalogId != null
+			? GameState.Instance.ItemCatalog.Find(item.CatalogId)?.Name
+			: null;
+		string displayNameForDrag = catalogDisplayName ?? (string.IsNullOrEmpty(item.Name) ? "(unnamed item)" : item.Name);
+		row.AddChild(new InventoryDragHandle
+		{
+			ItemId = item.Id,
+			BuildPreview = () => BuildDragPreview(displayNameForDrag, item.Quantity),
+			Text = "☰",
+			TooltipText = "Drag to reorder",
+			MouseFilter = MouseFilterEnum.Stop,
+			MouseDefaultCursorShape = CursorShape.Move,
+			CustomMinimumSize = new Vector2(24, 0),
+			HorizontalAlignment = HorizontalAlignment.Center,
+		});
 
 		if (item.CatalogId != null)
 		{
@@ -130,6 +180,23 @@ public partial class InventoryPanel : FramedPanel
 		return row;
 	}
 
+	private static Control BuildDragPreview(string displayName, int quantity)
+	{
+		// A translucent "ghost" of the row that follows the cursor while dragging; a scaled-down
+		// summary rather than a clone of the real row, since the real row's live editable controls
+		// (LineEdit, SpinBox, etc.) wouldn't read as a snapshot.
+		var panel = new PanelContainer { Modulate = new Color(1, 1, 1, 0.65f) };
+
+		var hbox = new HBoxContainer();
+		hbox.AddThemeConstantOverride("separation", 8);
+		hbox.AddChild(new Label { Text = "☰" });
+		hbox.AddChild(new Label { Text = displayName });
+		hbox.AddChild(new Label { Text = $"x{quantity}" });
+		panel.AddChild(hbox);
+
+		return panel;
+	}
+
 	private void OnAddFromCatalogPressed()
 	{
 		int selectedIndex = _catalogPicker.Selected;
@@ -154,6 +221,31 @@ public partial class InventoryPanel : FramedPanel
 	private void OnRemoveItemPressed(InventoryItem item)
 	{
 		Sheet.Inventory.Items.Remove(item);
+		RefreshItems();
+		SaveInventory();
+	}
+
+	private void OnItemReordered(Guid draggedId, int insertIndex)
+	{
+		var items = Sheet.Inventory.Items;
+		int draggedIndex = items.FindIndex(i => i.Id == draggedId);
+		if (draggedIndex < 0)
+		{
+			return;
+		}
+
+		// insertIndex is a position among the rows as currently displayed (dragged item included);
+		// once it's removed, every following index shifts down by one.
+		int adjustedIndex = insertIndex > draggedIndex ? insertIndex - 1 : insertIndex;
+		if (adjustedIndex == draggedIndex)
+		{
+			return;
+		}
+
+		var dragged = items[draggedIndex];
+		items.RemoveAt(draggedIndex);
+		items.Insert(adjustedIndex, dragged);
+
 		RefreshItems();
 		SaveInventory();
 	}

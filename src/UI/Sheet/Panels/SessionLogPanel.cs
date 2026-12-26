@@ -29,30 +29,38 @@ public partial class SessionLogPanel : FramedPanel
 
 	private void BuildUi()
 	{
-		var vbox = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+		var vbox = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
 		vbox.AddThemeConstantOverride("separation", 10);
 		Content.AddChild(vbox);
 
 		vbox.AddChild(new Label { Text = "Session Log" });
+
+		// VSplitContainer draws a draggable grabber between its two children, letting the player
+		// resize the log list vs. the new-entry form to their liking (a plain HSeparator can't do that).
+		var split = new VSplitContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+		vbox.AddChild(split);
 
 		var scroll = new ScrollContainer
 		{
 			SizeFlagsVertical = SizeFlags.ExpandFill,
 			SizeFlagsHorizontal = SizeFlags.ExpandFill,
 		};
-		vbox.AddChild(scroll);
+		split.AddChild(scroll);
 
 		_entriesContainer = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
 		_entriesContainer.AddThemeConstantOverride("separation", 6);
 		scroll.AddChild(_entriesContainer);
 
-		vbox.AddChild(new HSeparator());
-		vbox.AddChild(new Label { Text = "New Entry" });
+		var newEntryBox = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+		newEntryBox.AddThemeConstantOverride("separation", 10);
+		split.AddChild(newEntryBox);
+
+		newEntryBox.AddChild(new Label { Text = "New Entry" });
 
 		var formGrid = new GridContainer { Columns = 2 };
 		formGrid.AddThemeConstantOverride("h_separation", 12);
 		formGrid.AddThemeConstantOverride("v_separation", 6);
-		vbox.AddChild(formGrid);
+		newEntryBox.AddChild(formGrid);
 
 		formGrid.AddChild(new Label { Text = "Session #" });
 		_sessionNumberSpin = new SpinBox { MinValue = 1, MaxValue = 9999, Step = 1 };
@@ -62,18 +70,19 @@ public partial class SessionLogPanel : FramedPanel
 		_xpAwardedSpin = new SpinBox { MinValue = 0, MaxValue = 9999, Step = 1 };
 		formGrid.AddChild(_xpAwardedSpin);
 
-		vbox.AddChild(new Label { Text = "Notes" });
+		newEntryBox.AddChild(new Label { Text = "Notes" });
 		_notesEdit = new TextEdit
 		{
 			CustomMinimumSize = new Vector2(0, 100),
 			SizeFlagsHorizontal = SizeFlags.ExpandFill,
+			SizeFlagsVertical = SizeFlags.ExpandFill,
 			WrapMode = TextEdit.LineWrappingMode.Boundary,
 		};
-		vbox.AddChild(_notesEdit);
+		newEntryBox.AddChild(_notesEdit);
 
 		var addButton = new Button { Text = "Add Entry" };
 		addButton.Pressed += OnAddEntryPressed;
-		vbox.AddChild(addButton);
+		newEntryBox.AddChild(addButton);
 	}
 
 	private void RefreshEntries()
