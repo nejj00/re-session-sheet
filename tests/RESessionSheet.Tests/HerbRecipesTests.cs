@@ -5,14 +5,22 @@ namespace RESessionSheet.Tests;
 public class HerbRecipesTests
 {
 	[Fact]
-	public void GreenGreen_Heals5Hp()
+	public void Green_Heals1Hp()
+	{
+		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green });
+		Assert.NotNull(effect);
+		Assert.Equal(1, effect!.HpHealed);
+		Assert.Equal(0, effect.StrainHealed);
+		Assert.Equal(0, effect.SoakAmount);
+		Assert.False(effect.GrantsPoisonImmunity);
+	}
+
+	[Fact]
+	public void GreenGreen_Heals3Hp()
 	{
 		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green, HerbColor.Green });
 		Assert.NotNull(effect);
-		Assert.Equal(5, effect!.HpHealed);
-		Assert.Equal(0, effect.StrainHealed);
-		Assert.False(effect.GrantsSoak);
-		Assert.False(effect.GrantsPoisonImmunity);
+		Assert.Equal(3, effect!.HpHealed);
 	}
 
 	[Fact]
@@ -24,31 +32,41 @@ public class HerbRecipesTests
 	}
 
 	[Fact]
-	public void GreenGreenRed_Heals5Hp_AndGrantsSoak()
+	public void GreenRed_Heals4Hp_AndGrantsSoakPlus1()
 	{
-		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green, HerbColor.Green, HerbColor.Red });
+		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green, HerbColor.Red });
 		Assert.NotNull(effect);
-		Assert.Equal(5, effect!.HpHealed);
-		Assert.True(effect.GrantsSoak);
+		Assert.Equal(4, effect!.HpHealed);
+		Assert.Equal(1, effect.SoakAmount);
 		Assert.False(effect.GrantsPoisonImmunity);
 	}
 
 	[Fact]
-	public void GreenBlue_Heals4Hp_AndGrantsPoisonImmunity()
+	public void GreenGreenRed_Heals6Hp_AndGrantsSoakPlus2()
 	{
-		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green, HerbColor.Blue });
+		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green, HerbColor.Green, HerbColor.Red });
 		Assert.NotNull(effect);
-		Assert.Equal(4, effect!.HpHealed);
-		Assert.True(effect.GrantsPoisonImmunity);
-		Assert.False(effect.GrantsSoak);
+		Assert.Equal(6, effect!.HpHealed);
+		Assert.Equal(2, effect.SoakAmount);
+		Assert.False(effect.GrantsPoisonImmunity);
 	}
 
 	[Fact]
-	public void GreenGreenBlue_Heals5Hp_AndGrantsPoisonImmunity()
+	public void GreenBlue_Heals2Hp_AndGrantsPoisonImmunity()
+	{
+		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green, HerbColor.Blue });
+		Assert.NotNull(effect);
+		Assert.Equal(2, effect!.HpHealed);
+		Assert.True(effect.GrantsPoisonImmunity);
+		Assert.Equal(0, effect.SoakAmount);
+	}
+
+	[Fact]
+	public void GreenGreenBlue_Heals4Hp_AndGrantsPoisonImmunity()
 	{
 		var effect = HerbRecipes.Resolve(new[] { HerbColor.Green, HerbColor.Green, HerbColor.Blue });
 		Assert.NotNull(effect);
-		Assert.Equal(5, effect!.HpHealed);
+		Assert.Equal(4, effect!.HpHealed);
 		Assert.True(effect.GrantsPoisonImmunity);
 	}
 
@@ -63,13 +81,13 @@ public class HerbRecipesTests
 	}
 
 	[Fact]
-	public void RedGreenBlue_Heals4HpAnd4Strain_GrantsSoakAndPoisonImmunity()
+	public void RedGreenBlue_Heals5HpAnd5Strain_GrantsSoakPlus1AndPoisonImmunity()
 	{
 		var effect = HerbRecipes.Resolve(new[] { HerbColor.Red, HerbColor.Green, HerbColor.Blue });
 		Assert.NotNull(effect);
-		Assert.Equal(4, effect!.HpHealed);
-		Assert.Equal(4, effect.StrainHealed);
-		Assert.True(effect.GrantsSoak);
+		Assert.Equal(5, effect!.HpHealed);
+		Assert.Equal(5, effect.StrainHealed);
+		Assert.Equal(1, effect.SoakAmount);
 		Assert.True(effect.GrantsPoisonImmunity);
 	}
 

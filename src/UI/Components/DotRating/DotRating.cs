@@ -3,7 +3,7 @@ using Godot;
 namespace RESessionSheet.UI.Components;
 
 /// <summary>
-/// A clickable 1..MaxValue dot-rating row (used for the 9 Attributes, 30 Skills, and 3 Virtues).
+/// A clickable 1..MaxValue dot-rating row (used for the 9 Attributes and 30 Skills).
 /// Click-to-set, not click-to-toggle: clicking dot N requests the rating be set to N.
 /// This component never mutates game data itself — it only emits ValueRequested and waits for
 /// the parent panel to accept or reject the change (e.g. via XpEngine) and update Value in response.

@@ -9,19 +9,20 @@ public enum HerbColor
 
 /// <summary>
 /// The result of consuming a herb combo (or First Aid Spray). Application of this effect to a
-/// character's HealthTrack/Strain (deciding which specific boxes get healed) is the Inventory/Health
-/// panel's job, not this rules layer's.
+/// character's HealthTrack/Strain/SoakStatus (deciding which specific boxes get healed, and how
+/// long the Soak buff lasts - see Rules.SoakRules) is the Health panel's job, not this rules layer's.
 /// </summary>
 public record HerbEffect(
 	int HpHealed = 0,
 	int StrainHealed = 0,
-	bool GrantsSoak = false,
+	int SoakAmount = 0,
 	bool GrantsPoisonImmunity = false,
 	bool FullReset = false);
 
 /// <summary>
-/// Data-driven resolver for the rulebook's confirmed herb combos. Combo order doesn't matter —
-/// Green+Red+Blue resolves the same as Blue+Green+Red.
+/// Data-driven resolver for the rulebook's confirmed herb combos (its "Damage &amp; Health System"
+/// sheet's Healing section). Combo order doesn't matter, but herb COUNT does - Green+Green+Red is
+/// a different recipe from Green+Red.
 /// </summary>
 public static class HerbRecipes
 {
@@ -35,13 +36,15 @@ public static class HerbRecipes
 
 		void Add(HerbEffect effect, params HerbColor[] herbs) => dict[CanonicalKey(herbs)] = effect;
 
-		Add(new HerbEffect(HpHealed: 5), HerbColor.Green, HerbColor.Green);
+		Add(new HerbEffect(HpHealed: 1), HerbColor.Green);
+		Add(new HerbEffect(HpHealed: 3), HerbColor.Green, HerbColor.Green);
 		Add(new HerbEffect(HpHealed: 6), HerbColor.Green, HerbColor.Green, HerbColor.Green);
-		Add(new HerbEffect(HpHealed: 5, GrantsSoak: true), HerbColor.Green, HerbColor.Green, HerbColor.Red);
-		Add(new HerbEffect(HpHealed: 4, GrantsPoisonImmunity: true), HerbColor.Green, HerbColor.Blue);
-		Add(new HerbEffect(HpHealed: 5, GrantsPoisonImmunity: true), HerbColor.Green, HerbColor.Green, HerbColor.Blue);
+		Add(new HerbEffect(HpHealed: 4, SoakAmount: 1), HerbColor.Green, HerbColor.Red);
+		Add(new HerbEffect(HpHealed: 6, SoakAmount: 2), HerbColor.Green, HerbColor.Green, HerbColor.Red);
+		Add(new HerbEffect(HpHealed: 2, GrantsPoisonImmunity: true), HerbColor.Green, HerbColor.Blue);
+		Add(new HerbEffect(HpHealed: 4, GrantsPoisonImmunity: true), HerbColor.Green, HerbColor.Green, HerbColor.Blue);
 		Add(new HerbEffect(StrainHealed: 4, GrantsPoisonImmunity: true), HerbColor.Red, HerbColor.Blue);
-		Add(new HerbEffect(HpHealed: 4, StrainHealed: 4, GrantsSoak: true, GrantsPoisonImmunity: true), HerbColor.Red, HerbColor.Green, HerbColor.Blue);
+		Add(new HerbEffect(HpHealed: 5, StrainHealed: 5, SoakAmount: 1, GrantsPoisonImmunity: true), HerbColor.Red, HerbColor.Green, HerbColor.Blue);
 
 		return dict;
 	}

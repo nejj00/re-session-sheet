@@ -6,10 +6,10 @@ using RESessionSheet.UI.Components;
 namespace RESessionSheet.UI.Sheet.Panels;
 
 /// <summary>
-/// Freeform Merits/Flaws/Traits/Backgrounds for V1 (Name + Description rows, add/remove) — the
-/// same section builder is reused across all four categories. TaggedEntry.CatalogId is reserved
-/// for a later phase where these link back to a structured catalog with auto-applied mechanical
-/// effects instead of being purely descriptive text.
+/// Freeform Merits/Flaws/Traits for V1 (Name + Description rows, add/remove) — the same section
+/// builder is reused across all three categories. TaggedEntry.CatalogId is reserved for a later
+/// phase where these link back to a structured catalog with auto-applied mechanical effects
+/// instead of being purely descriptive text.
 /// </summary>
 public partial class TagsPanel : FramedPanel
 {
@@ -39,8 +39,6 @@ public partial class TagsPanel : FramedPanel
 		BuildTaggedEntrySection(vbox, "Flaws", Sheet.Flaws);
 		vbox.AddChild(new HSeparator());
 		BuildTaggedEntrySection(vbox, "Traits", Sheet.Traits);
-		vbox.AddChild(new HSeparator());
-		BuildTaggedEntrySection(vbox, "Backgrounds", Sheet.Backgrounds);
 	}
 
 	private void BuildTaggedEntrySection(VBoxContainer parent, string title, List<TaggedEntry> entries)

@@ -7,16 +7,22 @@ using RESessionSheet.UI.Components;
 namespace RESessionSheet.UI.Sheet.Panels;
 
 /// <summary>
-/// The 9 Attributes and 30 Skills, each a reusable DotRating instance wired through XpEngine.
-/// DotRating never mutates data itself — this panel decides whether to accept a ValueRequested
-/// (charging/refunding XpLedger via XpEngine) and only then updates the dot's displayed Value.
+/// XP and the 9 Attributes / 30 Skills in one tab, since spending XP IS how Attributes and Skills
+/// change — they're never meaningfully viewed apart. Each dot rating is a reusable DotRating
+/// instance wired through XpEngine. DotRating never mutates data itself — this panel decides
+/// whether to accept a ValueRequested (charging/refunding XpLedger via XpEngine) and only then
+/// updates the dot's displayed Value.
 /// </summary>
-public partial class AttributesSkillsPanel : FramedPanel
+public partial class ProgressionPanel : FramedPanel
 {
 	private Label _statusLabel = null!;
+	private Label _spentLabel = null!;
+	private Label _totalLabel = null!;
+	private SpinBox _availableSpin = null!;
 	private readonly Dictionary<AttributeId, DotRating> _attributeDots = new();
 	private readonly Dictionary<SkillId, DotRating> _skillDots = new();
 	private readonly Dictionary<SkillId, LineEdit> _skillSpecialties = new();
+	private bool _isLoading;
 
 	private static CharacterSheet Sheet => GameState.Instance.CurrentCharacter!.Sheet;
 
@@ -25,6 +31,15 @@ public partial class AttributesSkillsPanel : FramedPanel
 		base._Ready();
 		BuildUi();
 		LoadFromCharacter();
+		GameState.Instance.XpChanged += LoadFromCharacter;
+	}
+
+	public override void _ExitTree()
+	{
+		if (GameState.Instance != null)
+		{
+			GameState.Instance.XpChanged -= LoadFromCharacter;
+		}
 	}
 
 	private void BuildUi()
@@ -40,6 +55,41 @@ public partial class AttributesSkillsPanel : FramedPanel
 		vbox.AddThemeConstantOverride("separation", 12);
 		scroll.AddChild(vbox);
 
+		BuildXpSection(vbox);
+		vbox.AddChild(new HSeparator());
+		BuildAttributesSection(vbox);
+		vbox.AddChild(new HSeparator());
+		BuildSkillsSection(vbox);
+
+		_statusLabel = new Label { Text = "" };
+		vbox.AddChild(_statusLabel);
+	}
+
+	private void BuildXpSection(VBoxContainer vbox)
+	{
+		vbox.AddChild(new Label { Text = "Experience" });
+
+		var grid = new GridContainer { Columns = 2 };
+		grid.AddThemeConstantOverride("h_separation", 12);
+		grid.AddThemeConstantOverride("v_separation", 6);
+		vbox.AddChild(grid);
+
+		grid.AddChild(new Label { Text = "Total (Spent + Available)" });
+		_totalLabel = new Label { Text = "0" };
+		grid.AddChild(_totalLabel);
+
+		grid.AddChild(new Label { Text = "Spent" });
+		_spentLabel = new Label { Text = "0" };
+		grid.AddChild(_spentLabel);
+
+		grid.AddChild(new Label { Text = "Available" });
+		_availableSpin = new SpinBox { MinValue = 0, MaxValue = 100000, Step = 1 };
+		_availableSpin.ValueChanged += OnAvailableChanged;
+		grid.AddChild(_availableSpin);
+	}
+
+	private void BuildAttributesSection(VBoxContainer vbox)
+	{
 		vbox.AddChild(new Label { Text = "Attributes" });
 		var attributeRow = new HBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
 		attributeRow.AddThemeConstantOverride("separation", 24);
@@ -71,8 +121,10 @@ public partial class AttributesSkillsPanel : FramedPanel
 
 			attributeRow.AddChild(column);
 		}
+	}
 
-		vbox.AddChild(new HSeparator());
+	private void BuildSkillsSection(VBoxContainer vbox)
+	{
 		vbox.AddChild(new Label { Text = "Skills" });
 		var skillRow = new HBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
 		skillRow.AddThemeConstantOverride("separation", 24);
@@ -114,14 +166,17 @@ public partial class AttributesSkillsPanel : FramedPanel
 
 			skillRow.AddChild(column);
 		}
-
-		_statusLabel = new Label { Text = "" };
-		vbox.AddChild(_statusLabel);
 	}
 
 	private void LoadFromCharacter()
 	{
+		_isLoading = true;
 		var sheet = Sheet;
+
+		var xp = sheet.Xp;
+		_spentLabel.Text = xp.Spent.ToString();
+		_totalLabel.Text = xp.Total.ToString();
+		_availableSpin.Value = xp.Available;
 
 		foreach (var (id, dot) in _attributeDots)
 		{
@@ -137,6 +192,19 @@ public partial class AttributesSkillsPanel : FramedPanel
 		{
 			field.Text = sheet.Skills.Get(id).Specialty;
 		}
+
+		_isLoading = false;
+	}
+
+	private void OnAvailableChanged(double value)
+	{
+		if (_isLoading)
+		{
+			return;
+		}
+
+		Sheet.Xp.Available = (int)value;
+		GameState.Instance.NotifyXpChanged();
 	}
 
 	private void OnAttributeValueRequested(AttributeId id, int targetLevel)

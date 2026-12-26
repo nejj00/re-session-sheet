@@ -358,7 +358,6 @@ public static class LegacyImporter
 		MapTaggedEntries(node, "merits-sub-section-text", sheet.Merits);
 		MapTaggedEntries(node, "flaws-sub-section-text", sheet.Flaws);
 		MapTaggedEntries(node, "other-traits-sub-section-text", sheet.Traits);
-		MapTaggedEntries(node, "backgrounds-sub-section-text", sheet.Backgrounds);
 
 		SetString(node, "inventory-textarea", v =>
 		{
@@ -461,14 +460,11 @@ public static class LegacyImporter
 			case "stealth": sheet.Skills.Get(SkillId.Stealth).Rating = Math.Max(sheet.Skills.Get(SkillId.Stealth).Rating, level); break;
 			case "survival": sheet.Skills.Get(SkillId.Survival).Rating = Math.Max(sheet.Skills.Get(SkillId.Survival).Rating, level); break;
 			case "computer": sheet.Skills.Get(SkillId.Hacking).Rating = Math.Max(sheet.Skills.Get(SkillId.Hacking).Rating, level); break;
-			case "enigmas": sheet.Skills.Get(SkillId.Enigmas).Rating = Math.Max(sheet.Skills.Get(SkillId.Enigmas).Rating, level); break;
+			case "enigmas": sheet.Skills.Get(SkillId.Persuasion).Rating = Math.Max(sheet.Skills.Get(SkillId.Persuasion).Rating, level); break;
 			case "investigation": sheet.Skills.Get(SkillId.Investigation).Rating = Math.Max(sheet.Skills.Get(SkillId.Investigation).Rating, level); break;
 			case "linguistics": sheet.Skills.Get(SkillId.Linguistics).Rating = Math.Max(sheet.Skills.Get(SkillId.Linguistics).Rating, level); break;
 			case "medicine": sheet.Skills.Get(SkillId.Medicine).Rating = Math.Max(sheet.Skills.Get(SkillId.Medicine).Rating, level); break;
 			case "science": sheet.Skills.Get(SkillId.Science).Rating = Math.Max(sheet.Skills.Get(SkillId.Science).Rating, level); break;
-			case "conscience": sheet.Virtues.Conscience = Math.Max(sheet.Virtues.Conscience, level); break;
-			case "selfcontrol": sheet.Virtues.SelfControl = Math.Max(sheet.Virtues.SelfControl, level); break;
-			case "courage": sheet.Virtues.Courage = Math.Max(sheet.Virtues.Courage, level); break;
 		}
 	}
 }

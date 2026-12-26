@@ -1,15 +1,12 @@
-[gd_scene load_steps=11 format=3 uid="uid://bxk3m8q1n5t7v"]
+[gd_scene load_steps=8 format=3 uid="uid://bxk3m8q1n5t7v"]
 
 [ext_resource type="Script" path="res://src/UI/Sheet/SheetRoot.cs" id="1_sheetroot"]
 [ext_resource type="PackedScene" uid="uid://c5h8n2y4x7m1w" path="res://src/UI/Sheet/Panels/BioPanel.tscn" id="2_bio"]
-[ext_resource type="PackedScene" uid="uid://ddx5t7q2m8v3n" path="res://src/UI/Sheet/Panels/AttributesSkillsPanel.tscn" id="3_attrskill"]
-[ext_resource type="PackedScene" uid="uid://ev3q8x1n4m7p2" path="res://src/UI/Sheet/Panels/VirtuesPanel.tscn" id="4_virtues"]
-[ext_resource type="PackedScene" uid="uid://f7k2x9m3q1v5t" path="res://src/UI/Sheet/Panels/XpPanel.tscn" id="5_xp"]
-[ext_resource type="PackedScene" uid="uid://h3n8x2m5q9v1t" path="res://src/UI/Sheet/Panels/HealthPanel.tscn" id="6_health"]
-[ext_resource type="PackedScene" uid="uid://k8p2x5m9q3v6t" path="res://src/UI/Sheet/Panels/ActionPointsPanel.tscn" id="7_ap"]
-[ext_resource type="PackedScene" uid="uid://n4q8x2m6t9v3r" path="res://src/UI/Sheet/Panels/InventoryPanel.tscn" id="8_inventory"]
-[ext_resource type="PackedScene" uid="uid://q7x2m5n8t3v1r" path="res://src/UI/Sheet/Panels/SessionLogPanel.tscn" id="9_sessionlog"]
-[ext_resource type="PackedScene" uid="uid://s9x4m7n2t6v3p" path="res://src/UI/Sheet/Panels/TagsPanel.tscn" id="10_tags"]
+[ext_resource type="PackedScene" uid="uid://djp4k7n2m9x3q" path="res://src/UI/Sheet/Panels/ProgressionPanel.tscn" id="3_progression"]
+[ext_resource type="PackedScene" uid="uid://c8m2x9k4n7q1w" path="res://src/UI/Sheet/Panels/CombatPanel.tscn" id="4_combat"]
+[ext_resource type="PackedScene" uid="uid://n4q8x2m6t9v3r" path="res://src/UI/Sheet/Panels/InventoryPanel.tscn" id="5_inventory"]
+[ext_resource type="PackedScene" uid="uid://q7x2m5n8t3v1r" path="res://src/UI/Sheet/Panels/SessionLogPanel.tscn" id="6_sessionlog"]
+[ext_resource type="PackedScene" uid="uid://s9x4m7n2t6v3p" path="res://src/UI/Sheet/Panels/TagsPanel.tscn" id="7_tags"]
 
 [node name="SheetRoot" type="Control"]
 layout_mode = 3
@@ -63,34 +60,22 @@ size_flags_vertical = 3
 [node name="Bio" parent="VBox/Tabs" instance=ExtResource("2_bio")]
 layout_mode = 2
 
-[node name="Attributes & Skills" parent="VBox/Tabs" instance=ExtResource("3_attrskill")]
+[node name="Progression" parent="VBox/Tabs" instance=ExtResource("3_progression")]
 visible = false
 layout_mode = 2
 
-[node name="Virtues" parent="VBox/Tabs" instance=ExtResource("4_virtues")]
+[node name="Combat" parent="VBox/Tabs" instance=ExtResource("4_combat")]
 visible = false
 layout_mode = 2
 
-[node name="XP" parent="VBox/Tabs" instance=ExtResource("5_xp")]
+[node name="Inventory" parent="VBox/Tabs" instance=ExtResource("5_inventory")]
 visible = false
 layout_mode = 2
 
-[node name="Health" parent="VBox/Tabs" instance=ExtResource("6_health")]
+[node name="Session Log" parent="VBox/Tabs" instance=ExtResource("6_sessionlog")]
 visible = false
 layout_mode = 2
 
-[node name="Action Points" parent="VBox/Tabs" instance=ExtResource("7_ap")]
-visible = false
-layout_mode = 2
-
-[node name="Inventory" parent="VBox/Tabs" instance=ExtResource("8_inventory")]
-visible = false
-layout_mode = 2
-
-[node name="Session Log" parent="VBox/Tabs" instance=ExtResource("9_sessionlog")]
-visible = false
-layout_mode = 2
-
-[node name="Merits, Flaws, Traits & Backgrounds" parent="VBox/Tabs" instance=ExtResource("10_tags")]
+[node name="Merits, Flaws & Traits" parent="VBox/Tabs" instance=ExtResource("7_tags")]
 visible = false
 layout_mode = 2

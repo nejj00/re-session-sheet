@@ -23,9 +23,17 @@ public class HealthTrack
 	/// Player-marked ticks, authoritative. Index 0..13, two boxes per WoundTier in tier order.
 	/// The strain-derived overlay (see WoundRules.GetEffectiveBoxes) is computed on read and
 	/// never stored here, so it can never desync from Strain.Value.
+	/// Unused by CombatPanel for now (see CurrentHp/MaxHp) since the box track was too buggy to
+	/// ship as-is - kept here, with WoundRules untouched, so the box system can be wired back in
+	/// later without re-deriving it.
 	/// </summary>
 	public bool[] ManualBoxes { get; set; } = new bool[BoxCount];
 
-	/// <summary>Bonus HP granted by equipped armor (Light +1, Medium +2, Heavy +3, Special +4).</summary>
-	public int BonusHpFromArmor { get; set; }
+	/// <summary>Flat HP counter - the temporary stand-in for the wound track above.</summary>
+	public int CurrentHp { get; set; } = BoxCount;
+
+	public int MaxHp { get; set; } = BoxCount;
+
+	/// <summary>Equipped armor and its own HP pool - see Armor.cs for how it's used.</summary>
+	public Armor Armor { get; set; } = new();
 }

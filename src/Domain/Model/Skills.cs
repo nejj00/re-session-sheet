@@ -10,11 +10,11 @@ public enum SkillCategory
 public enum SkillId
 {
 	// Talents
-	Alertness, Athletics, Brawl, Dodge, Intimidation, Leadership, Streetwise, Subterfuge,
+	Alertness, Athletics, Brawl, Dodge, Intimidation, Leadership, Persuasion, Streetwise, Subterfuge,
 	// Skills
 	AnimalKen, Drive, Firearms, Melee, Performance, Repair, Security, Stealth, Survival,
 	// Knowledges
-	Hacking, Enigmas, Investigation, Linguistics, Medicine, Science
+	Hacking, Investigation, Linguistics, Medicine, Science
 }
 
 public static class SkillCatalog
@@ -27,6 +27,7 @@ public static class SkillCatalog
 		(SkillId.Dodge, SkillCategory.Talent, "Dodge"),
 		(SkillId.Intimidation, SkillCategory.Talent, "Intimidation"),
 		(SkillId.Leadership, SkillCategory.Talent, "Leadership"),
+		(SkillId.Persuasion, SkillCategory.Talent, "Persuasion"),
 		(SkillId.Streetwise, SkillCategory.Talent, "Streetwise"),
 		(SkillId.Subterfuge, SkillCategory.Talent, "Subterfuge"),
 
@@ -41,7 +42,6 @@ public static class SkillCatalog
 		(SkillId.Survival, SkillCategory.Skill, "Survival"),
 
 		(SkillId.Hacking, SkillCategory.Knowledge, "Hacking"),
-		(SkillId.Enigmas, SkillCategory.Knowledge, "Enigmas"),
 		(SkillId.Investigation, SkillCategory.Knowledge, "Investigation"),
 		(SkillId.Linguistics, SkillCategory.Knowledge, "Linguistics"),
 		(SkillId.Medicine, SkillCategory.Knowledge, "Medicine"),

@@ -26,6 +26,15 @@ public partial class InventoryPanel : FramedPanel
 		base._Ready();
 		BuildUi();
 		RefreshItems();
+		GameState.Instance.InventoryChanged += RefreshItems;
+	}
+
+	public override void _ExitTree()
+	{
+		if (GameState.Instance != null)
+		{
+			GameState.Instance.InventoryChanged -= RefreshItems;
+		}
 	}
 
 	private void BuildUi()

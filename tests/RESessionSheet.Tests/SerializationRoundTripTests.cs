@@ -49,19 +49,20 @@ public class SerializationRoundTripTests
 		sheet.Skills.Get(SkillId.Firearms).Rating = 2;
 		sheet.Skills.Get(SkillId.Stealth).Rating = 3;
 
-		sheet.Virtues.Conscience = 3;
-		sheet.Virtues.SelfControl = 2;
-		sheet.Virtues.Courage = 4;
-
 		sheet.Xp.Available = 1;
 		sheet.Xp.Spent = 334;
 
 		sheet.Health.ManualBoxes[0] = true;
 		sheet.Health.ManualBoxes[1] = true;
 		sheet.Health.ManualBoxes[3] = true;
-		sheet.Health.BonusHpFromArmor = 2;
+		sheet.Health.CurrentHp = 10;
+		sheet.Health.MaxHp = 14;
+		sheet.Health.Armor.Type = ArmorType.Medium;
+		sheet.Health.Armor.CurrentHp = 2;
 
 		sheet.Strain.Value = 15;
+		sheet.Soak.Amount = 1;
+		sheet.Soak.TurnsRemaining = 3;
 
 		sheet.Ap.Current = 9;
 		sheet.Ap.Max = 15;
@@ -95,6 +96,7 @@ public class SerializationRoundTripTests
 			SessionNumber = 1,
 			XpAwarded = 3,
 			RunningXpTotal = 3,
+			AvailableXpAfter = 3,
 			Notes = "Met Joseph Kendo at the gun shop.",
 			PlayedOnUtc = new DateTime(2026, 3, 17, 0, 0, 0, DateTimeKind.Utc),
 		});
@@ -103,14 +105,14 @@ public class SerializationRoundTripTests
 			SessionNumber = 2,
 			XpAwarded = 5,
 			RunningXpTotal = 8,
+			AvailableXpAfter = null,
 			Notes = "Investigated the missing police officer.",
 			PlayedOnUtc = null,
 		});
 
-		sheet.Merits.Add(new TaggedEntry { Name = "Tough as Nails", Description = "Permanent +1 Soak." });
+		sheet.Merits.Add(new TaggedEntry { Name = "Tough as Nails", Description = "Permanent +1 Soak.", CatalogId = "merit-tough-as-nails" });
 		sheet.Flaws.Add(new TaggedEntry { Name = "Short Fuse", Description = "Risk of lashing out." });
 		sheet.Traits.Add(new TaggedEntry { Name = "Left-handed" });
-		sheet.Backgrounds.Add(new TaggedEntry { Name = "Umbrella Contact", Description = "An informant on the inside.", CatalogId = "bg-umbrella-contact" });
 
 		sheet.WoundNotes.Add("Scar across left forearm from the lab incident.");
 
@@ -154,7 +156,7 @@ public class SerializationRoundTripTests
 		Assert.Equal(2, deserialized.Sheet.Skills.Get(SkillId.Firearms).Rating);
 		Assert.Equal(3, deserialized.Sheet.Skills.Get(SkillId.Stealth).Rating);
 		// Untouched skills should still be present (pre-seeded), just at their default rating.
-		Assert.Equal(0, deserialized.Sheet.Skills.Get(SkillId.Enigmas).Rating);
+		Assert.Equal(0, deserialized.Sheet.Skills.Get(SkillId.Persuasion).Rating);
 		Assert.Equal(23, deserialized.Sheet.Skills.Entries.Count);
 	}
 
@@ -167,6 +169,8 @@ public class SerializationRoundTripTests
 
 		Assert.Equal(original.Sheet.Health.ManualBoxes, deserialized.Sheet.Health.ManualBoxes);
 		Assert.Equal(14, deserialized.Sheet.Health.ManualBoxes.Length);
+		Assert.Equal(10, deserialized.Sheet.Health.CurrentHp);
+		Assert.Equal(14, deserialized.Sheet.Health.MaxHp);
 	}
 
 	[Fact]
@@ -195,6 +199,8 @@ public class SerializationRoundTripTests
 		Assert.NotNull(deserialized.Sheet.SessionLog[0].PlayedOnUtc);
 		Assert.Null(deserialized.Sheet.SessionLog[1].PlayedOnUtc);
 		Assert.Equal(8, deserialized.Sheet.SessionLog[1].RunningXpTotal);
+		Assert.Equal(3, deserialized.Sheet.SessionLog[0].AvailableXpAfter);
+		Assert.Null(deserialized.Sheet.SessionLog[1].AvailableXpAfter);
 	}
 
 	[Fact]
@@ -206,7 +212,7 @@ public class SerializationRoundTripTests
 
 		Assert.Single(deserialized.Sheet.Merits);
 		Assert.Null(deserialized.Sheet.Traits[0].CatalogId);
-		Assert.Equal("bg-umbrella-contact", deserialized.Sheet.Backgrounds[0].CatalogId);
+		Assert.Equal("merit-tough-as-nails", deserialized.Sheet.Merits[0].CatalogId);
 	}
 
 	[Fact]
@@ -229,5 +235,30 @@ public class SerializationRoundTripTests
 		Assert.Contains("\"schemaVersion\"", json);
 		Assert.Contains("\"sheet\"", json);
 		Assert.DoesNotContain("\"SchemaVersion\"", json);
+	}
+
+	[Fact]
+	public void Deserialize_V1SaveWithEnigmasSkillKey_MigratesToPersuasion()
+	{
+		const string v1Json = """
+		{
+			"schemaVersion": 1,
+			"id": "11111111-1111-1111-1111-111111111111",
+			"sheet": {
+				"skills": {
+					"entries": {
+						"enigmas": { "rating": 3, "specialty": "Riddles" }
+					}
+				}
+			},
+			"createdUtc": "2026-01-01T00:00:00Z",
+			"lastModifiedUtc": "2026-01-01T00:00:00Z"
+		}
+		""";
+
+		var deserialized = CharacterFileSerializer.Deserialize(v1Json);
+
+		Assert.Equal(3, deserialized.Sheet.Skills.Get(SkillId.Persuasion).Rating);
+		Assert.Equal("Riddles", deserialized.Sheet.Skills.Get(SkillId.Persuasion).Specialty);
 	}
 }
