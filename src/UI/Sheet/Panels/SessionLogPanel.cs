@@ -111,9 +111,11 @@ public partial class SessionLogPanel : FramedPanel
 		headerBox.AddThemeConstantOverride("separation", 8);
 
 		string played = entry.PlayedOnUtc.HasValue ? entry.PlayedOnUtc.Value.ToLocalTime().ToString("yyyy-MM-dd") : "";
+		int previousTotal = entry.RunningXpTotal - entry.XpAwarded;
+		string available = entry.AvailableXpAfter.HasValue ? $"  —  Available: {entry.AvailableXpAfter}" : "";
 		var header = new Label
 		{
-			Text = $"Session {entry.SessionNumber} — +{entry.XpAwarded} XP (Total: {entry.RunningXpTotal}){(played != "" ? "  —  " + played : "")}",
+			Text = $"Session {entry.SessionNumber} — +{entry.XpAwarded} XP ({previousTotal} → {entry.RunningXpTotal}){available}{(played != "" ? "  —  " + played : "")}",
 		};
 		headerBox.AddChild(header);
 
@@ -138,17 +140,19 @@ public partial class SessionLogPanel : FramedPanel
 		int previousTotal = Sheet.SessionLog.Count > 0 ? Sheet.SessionLog[^1].RunningXpTotal : 0;
 		int xpAwarded = (int)_xpAwardedSpin.Value;
 
+		Sheet.Xp.Available += xpAwarded;
+
 		var entry = new SessionLogEntry
 		{
 			SessionNumber = (int)_sessionNumberSpin.Value,
 			XpAwarded = xpAwarded,
 			RunningXpTotal = previousTotal + xpAwarded,
+			AvailableXpAfter = Sheet.Xp.Available,
 			Notes = _notesEdit.Text,
 			PlayedOnUtc = DateTime.UtcNow,
 		};
 
 		Sheet.SessionLog.Add(entry);
-		Sheet.Xp.Available += xpAwarded;
 
 		RefreshEntries();
 		GameState.Instance.NotifyXpChanged();

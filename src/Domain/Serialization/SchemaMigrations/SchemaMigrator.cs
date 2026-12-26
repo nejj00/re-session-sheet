@@ -5,8 +5,7 @@ namespace RESessionSheet.Domain.Serialization.SchemaMigrations;
 
 /// <summary>
 /// Runs sequential MigrateVxToVx+1 steps over the raw JSON to bring an older save up to the
-/// current schema before typed deserialization. Schema v1 is the only version that exists so far,
-/// so this is a no-op passthrough — scaffolding for when a v2 migration is actually needed.
+/// current schema before typed deserialization.
 /// </summary>
 public static class SchemaMigrator
 {
@@ -18,7 +17,34 @@ public static class SchemaMigrator
 				$"Character file schema version {fromVersion} is newer than this app supports ({CharacterFile.CurrentSchemaVersion}).");
 		}
 
-		// No migrations registered yet — schema v1 is the only version.
+		if (fromVersion < 2)
+		{
+			MigrateV1ToV2(root);
+		}
+
 		return root;
+	}
+
+	/// <summary>
+	/// V1 -> V2: the Enigmas skill was renamed Persuasion. Virtues, Backgrounds, and the old flat
+	/// Health.BonusHpFromArmor field were all dropped in the same version bump, but those need no
+	/// explicit migration - System.Text.Json silently ignores JSON properties that no longer exist
+	/// on the target type, so old saves just lose that stale data on next save rather than failing
+	/// to load. The skill rename is the one change that would otherwise throw (an unrecognized
+	/// "enigmas" key against the SkillId enum), so it's the only step handled here.
+	/// </summary>
+	private static void MigrateV1ToV2(JsonNode root)
+	{
+		if (root["sheet"]?["skills"]?["entries"] is not JsonObject entries || !entries.ContainsKey("enigmas"))
+		{
+			return;
+		}
+
+		JsonNode? enigmasEntry = entries["enigmas"];
+		entries.Remove("enigmas");
+		if (enigmasEntry != null)
+		{
+			entries["persuasion"] = enigmasEntry;
+		}
 	}
 }

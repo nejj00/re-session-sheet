@@ -26,10 +26,10 @@ public class CharacterSheet
 
 	public Attributes Attributes { get; set; } = new();
 	public Skills Skills { get; set; } = new();
-	public Virtues Virtues { get; set; } = new();
 	public XpLedger Xp { get; set; } = new();
 	public HealthTrack Health { get; set; } = new();
 	public Strain Strain { get; set; } = new();
+	public SoakStatus Soak { get; set; } = new();
 	public ActionPoints Ap { get; set; } = new();
 	public Inventory Inventory { get; set; } = new();
 	public List<SessionLogEntry> SessionLog { get; set; } = new();
@@ -38,7 +38,6 @@ public class CharacterSheet
 	public List<TaggedEntry> Merits { get; set; } = new();
 	public List<TaggedEntry> Flaws { get; set; } = new();
 	public List<TaggedEntry> Traits { get; set; } = new();
-	public List<TaggedEntry> Backgrounds { get; set; } = new();
 
 	public List<string> WoundNotes { get; set; } = new();
 }

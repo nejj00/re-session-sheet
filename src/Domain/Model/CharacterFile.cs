@@ -6,7 +6,7 @@ namespace RESessionSheet.Domain.Model;
 /// </summary>
 public class CharacterFile
 {
-	public const int CurrentSchemaVersion = 1;
+	public const int CurrentSchemaVersion = 2;
 
 	public int SchemaVersion { get; set; } = CurrentSchemaVersion;
 	public Guid Id { get; set; } = Guid.NewGuid();

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://djp4k7n2nax3q"]
+
+[ext_resource type="PackedScene" uid="uid://dvj4y8k1m3p7q" path="res://src/UI/Components/FramedPanel/FramedPanel.tscn" id="1_framed"]
+[ext_resource type="Script" path="res://src/UI/Sheet/Panels/ProgressionPanel.cs" id="2_progression"]
+
+[node name="ProgressionPanel" instance=ExtResource("1_framed")]
+script = ExtResource("2_progression")
