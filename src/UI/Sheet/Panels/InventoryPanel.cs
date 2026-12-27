@@ -178,7 +178,7 @@ public partial class InventoryPanel : FramedPanel
 		else
 		{
 			var name = new LineEdit { Text = item.Name, PlaceholderText = "Name", CustomMinimumSize = new Vector2(140, 0) };
-			name.TextChanged += t => { item.Name = t; SaveInventory(); };
+			name.TextChanged += t => { item.Name = t; GameState.Instance.NotifyCharacterEdited(); };
 			row.AddChild(name);
 
 			var category = new OptionButton { CustomMinimumSize = new Vector2(100, 0) };
@@ -200,7 +200,7 @@ public partial class InventoryPanel : FramedPanel
 		row.AddChild(equipped);
 
 		var notes = new LineEdit { Text = item.Notes, PlaceholderText = "Notes", SizeFlagsHorizontal = SizeFlags.ExpandFill };
-		notes.TextChanged += t => { item.Notes = t; SaveInventory(); };
+		notes.TextChanged += t => { item.Notes = t; GameState.Instance.NotifyCharacterEdited(); };
 		row.AddChild(notes);
 
 		var remove = new Button { Text = "Remove" };
