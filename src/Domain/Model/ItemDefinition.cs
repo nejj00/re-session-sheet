@@ -19,6 +19,10 @@ public class ItemDefinition
 	public List<string> Shape { get; set; } = new() { "X" };
 
 	public bool Stackable { get; set; }
+
+	/// <summary>Null for anything that isn't a weapon (including non-weapon items in the Weapon
+	/// category, if any are ever added) - combat stats only apply when this is set.</summary>
+	public WeaponStats? Weapon { get; set; }
 }
 
 public class ItemCatalog

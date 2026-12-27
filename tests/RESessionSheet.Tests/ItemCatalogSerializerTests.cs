@@ -107,4 +107,28 @@ public class ItemCatalogSerializerTests
 
 		Assert.Empty(deserialized.Items);
 	}
+
+	[Fact]
+	public void ShippedCatalog_DeserializesAndEveryWeaponHasStats()
+	{
+		string json = File.ReadAllText(Path.Combine(FindRepoRoot(), "data", "catalogs", "items.json"));
+
+		var catalog = ItemCatalogSerializer.Deserialize(json);
+
+		Assert.NotEmpty(catalog.Items);
+		var weapons = catalog.Items.Where(i => i.Category == InventoryCategory.Weapon).ToList();
+		Assert.NotEmpty(weapons);
+		Assert.All(weapons, w => Assert.NotNull(w.Weapon));
+	}
+
+	private static string FindRepoRoot()
+	{
+		var dir = new DirectoryInfo(AppContext.BaseDirectory);
+		while (dir != null && !File.Exists(Path.Combine(dir.FullName, "RESessionSheet.csproj")))
+		{
+			dir = dir.Parent;
+		}
+
+		return dir?.FullName ?? throw new InvalidOperationException("Could not find repo root (RESessionSheet.csproj) above " + AppContext.BaseDirectory);
+	}
 }

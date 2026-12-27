@@ -89,6 +89,10 @@ public class SerializationRoundTripTests
 			GridWidth = 1,
 			GridHeight = 3,
 			Rotation = 90,
+			MagazineAmmo = 0,
+			EquippedAttachments = new List<string> { "laser-sight" },
+			SelectedFireModeIndex = 1,
+			FirstShot = false,
 		});
 
 		sheet.SessionLog.Add(new SessionLogEntry
@@ -186,6 +190,9 @@ public class SerializationRoundTripTests
 		Assert.Equal(3, knife.GridHeight);
 		Assert.Equal(90, knife.Rotation);
 		Assert.True(knife.Equipped);
+		Assert.Equal(new List<string> { "laser-sight" }, knife.EquippedAttachments);
+		Assert.Equal(1, knife.SelectedFireModeIndex);
+		Assert.False(knife.FirstShot);
 	}
 
 	[Fact]
