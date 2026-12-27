@@ -22,7 +22,7 @@
           { "id": "extended-magazine", "name": "Extended Magazine" }
         ],
         "attachmentEffects": {
-          "extended-magazine": { "reloadApCostOverride": 2 }
+          "extended-magazine": { "magazineCapacityOverride": 20, "reloadApCostOverride": 2 }
         }
       }
     },
@@ -252,7 +252,7 @@
           { "id": "extended-magazine", "name": "Extended Magazine" }
         ],
         "attachmentEffects": {
-          "extended-magazine": { "reloadApCostOverride": 2 }
+          "extended-magazine": { "magazineCapacityOverride": 28, "reloadApCostOverride": 2 }
         }
       }
     },
@@ -278,7 +278,7 @@
           { "id": "red-dot", "name": "Red Dot Reflex Sight" }
         ],
         "attachmentEffects": {
-          "extended-magazine": { "reloadApCostOverride": 2 }
+          "extended-magazine": { "magazineCapacityOverride": 22, "reloadApCostOverride": 2 }
         }
       }
     },
@@ -390,7 +390,7 @@
           { "id": "red-dot", "name": "Red Dot Reflex Sight" }
         ],
         "attachmentEffects": {
-          "extended-magazine": { "reloadApCostOverride": 4 }
+          "extended-magazine": { "magazineCapacityOverride": 36, "reloadApCostOverride": 4 }
         }
       }
     },
