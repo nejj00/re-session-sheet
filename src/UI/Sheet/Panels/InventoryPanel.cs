@@ -15,11 +15,26 @@ namespace RESessionSheet.UI.Sheet.Panels;
 public partial class InventoryPanel : FramedPanel
 {
 	private InventoryItemList _itemsContainer = null!;
-	private OptionButton _catalogPicker = null!;
+	private OptionButton _catalogCategoryPicker = null!;
+	private OptionButton _catalogItemPicker = null!;
+	private List<ItemDefinition> _catalogItemPickerItems = new();
 	private ColorRect _dropIndicator = null!;
 
 	private static CharacterSheet Sheet => GameState.Instance.CurrentCharacter!.Sheet;
 	private static IReadOnlyList<ItemDefinition> CatalogItems => GameState.Instance.ItemCatalog.Items;
+
+	/// <summary>Only categories the catalog actually has items for, in InventoryCategory's
+	/// declaration order - so the dropdown doesn't offer an empty Armor/Key/Misc group today.</summary>
+	private static IEnumerable<InventoryCategory> CatalogCategories =>
+		Enum.GetValues<InventoryCategory>().Where(c => CatalogItems.Any(d => d.Category == c));
+
+	private static string CategoryLabel(InventoryCategory category) => category switch
+	{
+		InventoryCategory.Health => "Healing",
+		InventoryCategory.Throwable => "Throwables",
+		InventoryCategory.Weapon => "Weapons",
+		_ => category.ToString(),
+	};
 
 	public override void _Ready()
 	{
@@ -82,17 +97,23 @@ public partial class InventoryPanel : FramedPanel
 		var catalogRow = new HBoxContainer();
 		catalogRow.AddThemeConstantOverride("separation", 8);
 
-		_catalogPicker = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-		foreach (var def in CatalogItems)
+		_catalogCategoryPicker = new OptionButton();
+		foreach (var category in CatalogCategories)
 		{
-			_catalogPicker.AddItem(def.Name);
+			_catalogCategoryPicker.AddItem(CategoryLabel(category));
 		}
-		catalogRow.AddChild(_catalogPicker);
+		_catalogCategoryPicker.ItemSelected += OnCatalogCategorySelected;
+		catalogRow.AddChild(_catalogCategoryPicker);
+
+		_catalogItemPicker = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+		catalogRow.AddChild(_catalogItemPicker);
 
 		var addFromCatalogButton = new Button { Text = "Add from Catalog" };
 		addFromCatalogButton.Pressed += OnAddFromCatalogPressed;
 		catalogRow.AddChild(addFromCatalogButton);
 		vbox.AddChild(catalogRow);
+
+		RefreshCatalogItemPicker();
 
 		var addButton = new Button { Text = "Add Freeform Item" };
 		addButton.Pressed += OnAddItemPressed;
@@ -206,15 +227,40 @@ public partial class InventoryPanel : FramedPanel
 		return panel;
 	}
 
+	private void OnCatalogCategorySelected(long index) => RefreshCatalogItemPicker();
+
+	/// <summary>Rebuilds the item dropdown to only the currently selected category's catalog
+	/// entries, and remembers that filtered list so OnAddFromCatalogPressed can map the dropdown's
+	/// index back to an ItemDefinition.</summary>
+	private void RefreshCatalogItemPicker()
+	{
+		var categories = CatalogCategories.ToList();
+		int categoryIndex = _catalogCategoryPicker.Selected;
+		if (categoryIndex < 0 || categoryIndex >= categories.Count)
+		{
+			categoryIndex = 0;
+		}
+
+		_catalogItemPickerItems = categories.Count > 0
+			? CatalogItems.Where(d => d.Category == categories[categoryIndex]).ToList()
+			: new List<ItemDefinition>();
+
+		_catalogItemPicker.Clear();
+		foreach (var def in _catalogItemPickerItems)
+		{
+			_catalogItemPicker.AddItem(def.Name);
+		}
+	}
+
 	private void OnAddFromCatalogPressed()
 	{
-		int selectedIndex = _catalogPicker.Selected;
-		if (selectedIndex < 0 || selectedIndex >= CatalogItems.Count)
+		int selectedIndex = _catalogItemPicker.Selected;
+		if (selectedIndex < 0 || selectedIndex >= _catalogItemPickerItems.Count)
 		{
 			return;
 		}
 
-		var def = CatalogItems[selectedIndex];
+		var def = _catalogItemPickerItems[selectedIndex];
 		Sheet.Inventory.Items.Add(new InventoryItem { CatalogId = def.Id, Quantity = 1 });
 		RefreshItems();
 		SaveInventory();

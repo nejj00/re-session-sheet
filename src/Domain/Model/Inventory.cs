@@ -7,6 +7,7 @@ public enum InventoryCategory
 	Armor,
 	Key,
 	Ammo,
+	Throwable,
 	Misc
 }
 
@@ -28,6 +29,23 @@ public class InventoryItem
 	public int Quantity { get; set; } = 1;
 	public string Notes { get; set; } = "";
 	public bool Equipped { get; set; }
+
+	/// <summary>Rounds currently loaded. Only meaningful for a ranged weapon (the catalog entry's
+	/// Weapon.AmmoType isn't None) - unused otherwise.</summary>
+	public int MagazineAmmo { get; set; }
+
+	/// <summary>Ids of this weapon's WeaponStats.CompatibleAttachments currently installed on this
+	/// specific owned instance - two Glocks can have different attachments equipped.</summary>
+	public List<string> EquippedAttachments { get; set; } = new();
+
+	/// <summary>Index into the catalog entry's WeaponStats.FireModes - which fire mode Shoot/Swing
+	/// currently uses.</summary>
+	public int SelectedFireModeIndex { get; set; }
+
+	/// <summary>Whether the next Shoot/Swing should use the fire mode's first-shot AP cost instead
+	/// of its normal one. Starts true, and is set back to true on an AP reset or a reload - see
+	/// CombatPanel.</summary>
+	public bool FirstShot { get; set; } = true;
 
 	// Forward-compat fields for the V2 grid inventory. Unused by V1's list UI, defaulted so no
 	// migration is needed later, and persisted from day one so nothing is lost on upgrade.

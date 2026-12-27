@@ -1,112 +1,30 @@
 {
   "items": [
     {
-      "id": "combat-knife",
-      "name": "Combat Knife",
-      "category": "weapon",
-      "description": "Standard-issue melee weapon. Insta-kills a knocked-down basic zombie or dog.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X", "X"],
-      "stackable": false
-    },
-    {
-      "id": "nightstick",
-      "name": "Nightstick",
-      "category": "weapon",
-      "description": "A blunt sidearm; can help resist a bite or hook.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X", "X"],
-      "stackable": false
-    },
-    {
-      "id": "baseball-bat",
-      "name": "Baseball Bat",
-      "category": "weapon",
-      "description": "Improvised melee weapon that can bind enemies with a Strength+Brawl check.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X", "X", "X"],
-      "stackable": false
-    },
-    {
-      "id": "pistol-m9-beretta",
-      "name": "M9 Beretta",
-      "category": "weapon",
-      "description": "Freebie starting pistol. 15+1 capacity, no upgrade slots.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X.", "X.", "XX"],
-      "stackable": false
-    },
-    {
-      "id": "pistol-colt-1911",
-      "name": "Colt 1911",
-      "category": "weapon",
-      "description": "Freebie starting pistol. 8+1 capacity.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X.", "X.", "XX"],
-      "stackable": false
-    },
-    {
-      "id": "pistol-five-seven-punisher",
-      "name": "Five-Seven USG \"Punisher\"",
-      "category": "weapon",
-      "description": "Pierces through 2 targets.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X.", "X.", "XX"],
-      "stackable": false
-    },
-    {
-      "id": "pistol-springfield-xd9-blacktail",
-      "name": "Springfield XD9 \"Blacktail\"",
-      "category": "weapon",
-      "description": "Rapid fire with laser sight consistency.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X.", "X.", "XX"],
-      "stackable": false
-    },
-    {
       "id": "pistol-1910-mauser-red-9",
       "name": "1910 Mauser \"Red 9\"",
       "category": "weapon",
       "description": "A found weapon with a knockdown mechanic on certain hit locations.",
       "iconPath": "res://data/assets/items/placeholder.png",
       "shape": ["X.", "X.", "XX"],
-      "stackable": false
-    },
-    {
-      "id": "pistol-glock-19",
-      "name": "Glock 19",
-      "category": "weapon",
-      "description": "Most upgrade-compatible pistol.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X.", "X.", "XX"],
-      "stackable": false
-    },
-    {
-      "id": "shotgun-mossberg-500",
-      "name": "Mossberg 500",
-      "category": "weapon",
-      "description": "12-gauge pump-action. Choke Tube upgrade extends range and damage.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X", "X", "X", "X"],
-      "stackable": false
-    },
-    {
-      "id": "shotgun-beretta-470-silverhawk",
-      "name": "Beretta 470 Silverhawk",
-      "category": "weapon",
-      "description": "20-gauge, found weapon. Sawed-off barrel trade-off.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X", "X", "X", "X"],
-      "stackable": false
-    },
-    {
-      "id": "shotgun-benelli-m4-tactical",
-      "name": "Benelli M4 Tactical",
-      "category": "weapon",
-      "description": "12-gauge semi-auto.",
-      "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["X", "X", "X", "X"],
-      "stackable": false
+      "stackable": false,
+      "weapon": {
+        "ammoType": "pistol",
+        "magazineCapacity": 10,
+        "reloadApCost": 1,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Single Fire", "apCost": 2, "roundsPerUse": 1 },
+          { "name": "Full Auto", "apCost": 4, "consumesFullMagazine": true }
+        ],
+        "compatibleAttachments": [
+          { "id": "stock", "name": "Red 9 Stock" },
+          { "id": "extended-magazine", "name": "Extended Magazine" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "reloadApCostOverride": 2 }
+        }
+      }
     },
     {
       "id": "shotgun-aa-12-devastator",
@@ -115,25 +33,296 @@
       "description": "Cannot land critical hits, but hits hard. Supports Incendiary Shells.",
       "iconPath": "res://data/assets/items/placeholder.png",
       "shape": ["X", "X", "X", "X"],
-      "stackable": false
+      "stackable": false,
+      "weapon": {
+        "ammoType": "shotgun",
+        "magazineCapacity": 9,
+        "reloadApCost": 3,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Regular Shells", "apCost": 4, "roundsPerUse": 2 },
+          {
+            "name": "Regular Full Auto",
+            "apCost": 6,
+            "consumesFullMagazine": true,
+            "attachmentEffects": {
+              "extended-magazine": { "apCostOverride": 12 }
+            }
+          },
+          { "name": "Incendiary Shells", "apCost": 6, "roundsPerUse": 2 },
+          { "name": "Incendiary Full Auto (standard mag)", "apCost": 8, "consumesFullMagazine": true },
+          { "name": "Incendiary Full Auto (half extended mag)", "apCost": 16, "roundsPerUse": 16 }
+        ],
+        "compatibleAttachments": [
+          { "id": "extended-magazine", "name": "Extended Drum Magazine (32 rounds)" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "magazineCapacityOverride": 32, "reloadApCostOverride": 4 }
+        }
+      }
     },
     {
-      "id": "smg-steyr-tmp",
-      "name": "Steyr TMP",
+      "id": "baseball-bat",
+      "name": "Baseball Bat",
       "category": "weapon",
-      "description": "Stock upgrade removes the AP cost for the first 6 bullets fired.",
+      "description": "Improvised melee weapon that can bind enemies with a Strength+Brawl check.",
       "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["XX", "XX"],
-      "stackable": false
+      "shape": ["X", "X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "none",
+        "magazineCapacity": 0,
+        "reloadApCost": 0,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Swing", "apCost": 1, "roundsPerUse": 0 }
+        ],
+        "compatibleAttachments": [],
+        "attachmentEffects": {}
+      }
     },
     {
-      "id": "smg-mp7",
-      "name": "MP7",
+      "id": "shotgun-benelli-m4-tactical",
+      "name": "Benelli M4 Tactical",
       "category": "weapon",
-      "description": "Pierces through 3 enemies.",
+      "description": "12-gauge semi-auto.",
       "iconPath": "res://data/assets/items/placeholder.png",
-      "shape": ["XX", "XX"],
-      "stackable": false
+      "shape": ["X", "X", "X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "shotgun",
+        "magazineCapacity": 8,
+        "reloadApCost": 3,
+        "reloadCostIsPerRound": true,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 2, "firstShotApCost": 4, "roundsPerUse": 1 }
+        ],
+        "compatibleAttachments": [
+          { "id": "streamlight-rail", "name": "Streamlight TLR-8 X G Rail" },
+          { "id": "side-saddle", "name": "Side Saddle" },
+          { "id": "red-dot", "name": "Red Dot Reflex Sight" }
+        ],
+        "attachmentEffects": {
+          "side-saddle": { "reloadApCostOverride": 1 }
+        }
+      }
+    },
+    {
+      "id": "shotgun-beretta-470-silverhawk",
+      "name": "Beretta 470 Silverhawk",
+      "category": "weapon",
+      "description": "20-gauge, found weapon. Sawed-off barrel trade-off.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X", "X", "X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "shotgun",
+        "magazineCapacity": 2,
+        "reloadApCost": 2,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          {
+            "name": "Standard Fire",
+            "apCost": 4,
+            "roundsPerUse": 2,
+            "attachmentEffects": {
+              "sawed-off-barrel": { "apCostOverride": 2 }
+            }
+          }
+        ],
+        "compatibleAttachments": [
+          { "id": "sawed-off-barrel", "name": "Sawed-Off Barrel" }
+        ],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "pistol-colt-1911",
+      "name": "Colt 1911",
+      "category": "weapon",
+      "description": "Freebie starting pistol. 8+1 capacity.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X.", "X.", "XX"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "pistol",
+        "magazineCapacity": 9,
+        "reloadApCost": 1,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 1, "roundsPerUse": 1 }
+        ],
+        "compatibleAttachments": [],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "combat-knife",
+      "name": "Combat Knife",
+      "category": "weapon",
+      "description": "Standard-issue melee weapon. Insta-kills a knocked-down basic zombie or dog.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "none",
+        "magazineCapacity": 0,
+        "reloadApCost": 0,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Swing", "apCost": 1, "roundsPerUse": 0 }
+        ],
+        "compatibleAttachments": [],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "sniper-desert-tech-srs-a2",
+      "name": "Desert Tech SRS-A2",
+      "category": "weapon",
+      "description": "High per-shot AP cost, bolt-action sniper rifle with heavier stopping power than the M700.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X", "X", "X", "X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "sniper",
+        "magazineCapacity": 6,
+        "reloadApCost": 4,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          {
+            "name": "Standard Shot",
+            "apCost": 5,
+            "firstShotApCost": 4,
+            "roundsPerUse": 1,
+            "attachmentEffects": {
+              "stock": { "apCostOverride": 3 }
+            }
+          }
+        ],
+        "compatibleAttachments": [
+          { "id": "suppressor", "name": "Suppressor" },
+          { "id": "stock", "name": "Stock" },
+          { "id": "extended-magazine", "name": "Extended Magazine" },
+          { "id": "muzzle-brake", "name": "Muzzle Brake" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "magazineCapacityOverride": 10, "reloadApCostOverride": 5 }
+        }
+      }
+    },
+    {
+      "id": "fighting-knife",
+      "name": "Fighting Knife",
+      "category": "weapon",
+      "description": "Can parry other knife attacks or light stab/slash attacks; a successful parry allows a disengage or a counter for 1.5x damage. Can also be thrown.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "none",
+        "magazineCapacity": 0,
+        "reloadApCost": 0,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Attack", "apCost": 1, "roundsPerUse": 0 }
+        ],
+        "compatibleAttachments": [],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "pistol-five-seven-punisher",
+      "name": "Five-Seven USG \"Punisher\"",
+      "category": "weapon",
+      "description": "Pierces through 2 targets.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X.", "X.", "XX"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "pistol",
+        "magazineCapacity": 21,
+        "reloadApCost": 1,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 2, "roundsPerUse": 3 }
+        ],
+        "compatibleAttachments": [
+          { "id": "laser-sight", "name": "Laser Sight" },
+          { "id": "extended-magazine", "name": "Extended Magazine" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "reloadApCostOverride": 2 }
+        }
+      }
+    },
+    {
+      "id": "pistol-glock-19",
+      "name": "Glock 19",
+      "category": "weapon",
+      "description": "Most upgrade-compatible pistol.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X.", "X.", "XX"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "pistol",
+        "magazineCapacity": 16,
+        "reloadApCost": 1,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 2, "roundsPerUse": 1 }
+        ],
+        "compatibleAttachments": [
+          { "id": "laser-sight-or-flashlight", "name": "Laser Sight or Tactical Flashlight" },
+          { "id": "extended-magazine", "name": "Extended Magazine" },
+          { "id": "red-dot", "name": "Red Dot Reflex Sight" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "reloadApCostOverride": 2 }
+        }
+      }
+    },
+    {
+      "id": "pistol-m9-beretta",
+      "name": "M9 Beretta",
+      "category": "weapon",
+      "description": "Freebie starting pistol. 15+1 capacity, no upgrade slots.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X.", "X.", "XX"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "pistol",
+        "magazineCapacity": 16,
+        "reloadApCost": 1,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 1, "roundsPerUse": 2 }
+        ],
+        "compatibleAttachments": [],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "shotgun-mossberg-500",
+      "name": "Mossberg 500",
+      "category": "weapon",
+      "description": "12-gauge pump-action. Choke Tube upgrade extends range and damage.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X", "X", "X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "shotgun",
+        "magazineCapacity": 7,
+        "reloadApCost": 2,
+        "reloadCostIsPerRound": true,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 3, "roundsPerUse": 1 }
+        ],
+        "compatibleAttachments": [
+          { "id": "choke-tube", "name": "Choke Tube" }
+        ],
+        "attachmentEffects": {}
+      }
     },
     {
       "id": "smg-mp5k",
@@ -142,7 +331,68 @@
       "description": "3-round burst or full auto fire modes.",
       "iconPath": "res://data/assets/items/placeholder.png",
       "shape": ["XX", "XX"],
-      "stackable": false
+      "stackable": false,
+      "weapon": {
+        "ammoType": "smg",
+        "magazineCapacity": 16,
+        "reloadApCost": 3,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Semi-Auto", "apCost": 2, "roundsPerUse": 1 },
+          { "name": "3-Round Burst", "apCost": 3, "roundsPerUse": 3 },
+          {
+            "name": "Full Auto",
+            "apCost": 7,
+            "consumesFullMagazine": true,
+            "attachmentEffects": {
+              "extended-magazine": { "apCostOverride": 10 }
+            }
+          }
+        ],
+        "compatibleAttachments": [
+          { "id": "red-dot", "name": "Red Dot Reflex Sight" },
+          { "id": "extended-magazine", "name": "Extended Magazine" },
+          { "id": "forgrip", "name": "Forgrip" },
+          { "id": "flashlight-or-laser", "name": "Flashlight and/or Laser Sight" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "magazineCapacityOverride": 30, "reloadApCostOverride": 5 }
+        }
+      }
+    },
+    {
+      "id": "smg-mp7",
+      "name": "MP7",
+      "category": "weapon",
+      "description": "Pierces through 3 enemies.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["XX", "XX"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "smg",
+        "magazineCapacity": 26,
+        "reloadApCost": 2,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 4, "roundsPerUse": 5 },
+          {
+            "name": "Dump Magazine",
+            "apCost": 10,
+            "consumesFullMagazine": true,
+            "attachmentEffects": {
+              "extended-magazine": { "apCostOverride": 14 }
+            }
+          }
+        ],
+        "compatibleAttachments": [
+          { "id": "laser-sight", "name": "Laser Sight" },
+          { "id": "extended-magazine", "name": "Extended Magazine" },
+          { "id": "red-dot", "name": "Red Dot Reflex Sight" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "reloadApCostOverride": 4 }
+        }
+      }
     },
     {
       "id": "sniper-msp-m700",
@@ -151,7 +401,166 @@
       "description": "High per-shot AP cost, but devastating weakspot damage.",
       "iconPath": "res://data/assets/items/placeholder.png",
       "shape": ["X", "X", "X", "X", "X"],
-      "stackable": false
+      "stackable": false,
+      "weapon": {
+        "ammoType": "sniper",
+        "magazineCapacity": 3,
+        "reloadApCost": 2,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          {
+            "name": "Standard Shot",
+            "apCost": 4,
+            "firstShotApCost": 3,
+            "roundsPerUse": 1,
+            "attachmentEffects": {
+              "stock": { "apCostOverride": 2 }
+            }
+          }
+        ],
+        "compatibleAttachments": [
+          { "id": "suppressor", "name": "Suppressor" },
+          { "id": "stock", "name": "Stock" },
+          { "id": "extended-magazine", "name": "Extended Magazine" },
+          { "id": "muzzle-brake", "name": "Muzzle Brake" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "magazineCapacityOverride": 5, "reloadApCostOverride": 4 }
+        }
+      }
+    },
+    {
+      "id": "nightstick",
+      "name": "Nightstick",
+      "category": "weapon",
+      "description": "A blunt sidearm; can help resist a bite or hook, or trip an enemy by the ankles.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "none",
+        "magazineCapacity": 0,
+        "reloadApCost": 0,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Swing", "apCost": 2, "roundsPerUse": 0 },
+          { "name": "Dual Wielding", "apCost": 3, "roundsPerUse": 0 }
+        ],
+        "compatibleAttachments": [],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "pistol-springfield-xd9-blacktail",
+      "name": "Springfield XD9 \"Blacktail\"",
+      "category": "weapon",
+      "description": "Rapid fire with laser sight consistency.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X.", "X.", "XX"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "pistol",
+        "magazineCapacity": 11,
+        "reloadApCost": 1,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          { "name": "Standard Fire", "apCost": 1, "firstShotApCost": 0, "roundsPerUse": 2 }
+        ],
+        "compatibleAttachments": [
+          { "id": "laser-sight", "name": "Laser Sight" }
+        ],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "smg-steyr-tmp",
+      "name": "Steyr TMP",
+      "category": "weapon",
+      "description": "Stock upgrade removes the AP cost for the first 6 bullets fired.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["XX", "XX"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "smg",
+        "magazineCapacity": 21,
+        "reloadApCost": 2,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          {
+            "name": "Standard Fire",
+            "apCost": 3,
+            "roundsPerUse": 6,
+            "attachmentEffects": {
+              "stock": { "firstShotApCostOverride": 0 }
+            }
+          },
+          {
+            "name": "Full Auto",
+            "apCost": 8,
+            "consumesFullMagazine": true,
+            "attachmentEffects": {
+              "extended-magazine": { "apCostOverride": 12 }
+            }
+          }
+        ],
+        "compatibleAttachments": [
+          { "id": "laser-sight", "name": "Laser Sight" },
+          { "id": "stock", "name": "Stock" },
+          { "id": "extended-magazine", "name": "Extended Magazine" },
+          { "id": "muzzle-brake", "name": "Muzzle Brake" }
+        ],
+        "attachmentEffects": {
+          "extended-magazine": { "magazineCapacityOverride": 36, "reloadApCostOverride": 4 }
+        }
+      }
+    },
+    {
+      "id": "special-pale-horses-passage-amr",
+      "name": "The Pale Horse's Passage AMR",
+      "category": "weapon",
+      "description": "Anti-materiel rifle. Armor piercing and over-penetration; a Weakspot hit prevents parasite mutation. Requires Dex 5 and Firearms 5.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X", "X", "X", "X", "X", "X"],
+      "stackable": false,
+      "weapon": {
+        "ammoType": "magnum",
+        "magazineCapacity": 5,
+        "reloadApCost": 5,
+        "reloadCostIsPerRound": false,
+        "fireModes": [
+          {
+            "name": "Standard Shot",
+            "apCost": 8,
+            "firstShotApCost": 7,
+            "roundsPerUse": 1,
+            "attachmentEffects": {
+              "bipod-deployed": { "apCostOverride": 6, "firstShotApCostOverride": 5 }
+            }
+          }
+        ],
+        "compatibleAttachments": [
+          { "id": "bipod-deployed", "name": "Bipod Deployed" }
+        ],
+        "attachmentEffects": {}
+      }
+    },
+    {
+      "id": "blue-herb",
+      "name": "Blue Herb",
+      "category": "health",
+      "description": "Grants Poison Immunity when combined with other herbs.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X"],
+      "stackable": true
+    },
+    {
+      "id": "first-aid-spray",
+      "name": "First Aid Spray",
+      "category": "health",
+      "description": "Fully clears all wounds and Strain.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X"],
+      "stackable": true
     },
     {
       "id": "green-herb",
@@ -172,19 +581,64 @@
       "stackable": true
     },
     {
-      "id": "blue-herb",
-      "name": "Blue Herb",
-      "category": "health",
-      "description": "Grants Poison Immunity when combined with other herbs.",
+      "id": "ammo-magnum",
+      "name": "Magnum Ammo",
+      "category": "ammo",
+      "description": "Heavy rounds for anti-materiel/special weapons.",
       "iconPath": "res://data/assets/items/placeholder.png",
       "shape": ["X"],
       "stackable": true
     },
     {
-      "id": "first-aid-spray",
-      "name": "First Aid Spray",
-      "category": "health",
-      "description": "Fully clears all wounds and Strain.",
+      "id": "ammo-pistol",
+      "name": "Pistol Ammo",
+      "category": "ammo",
+      "description": "Standard rounds for pistols.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X"],
+      "stackable": true
+    },
+    {
+      "id": "ammo-shotgun",
+      "name": "Shotgun Shells",
+      "category": "ammo",
+      "description": "Shells for shotguns.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X"],
+      "stackable": true
+    },
+    {
+      "id": "ammo-smg",
+      "name": "SMG Ammo",
+      "category": "ammo",
+      "description": "Rounds for submachine guns.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X"],
+      "stackable": true
+    },
+    {
+      "id": "ammo-sniper",
+      "name": "Sniper Ammo",
+      "category": "ammo",
+      "description": "High-caliber rounds for sniper rifles.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X"],
+      "stackable": true
+    },
+    {
+      "id": "flash-grenade",
+      "name": "Flash Grenade",
+      "category": "throwable",
+      "description": "Thrown for 3 AP. No damage unless it lands in an enemy's mouth (3 damage); otherwise blinds the enemy (+2 Difficulty to hit, -3 Perception). A parasite exposed to the flash retreats into its host, disabling the enemy for a turn.",
+      "iconPath": "res://data/assets/items/placeholder.png",
+      "shape": ["X"],
+      "stackable": true
+    },
+    {
+      "id": "he-grenade",
+      "name": "HE Grenade",
+      "category": "throwable",
+      "description": "Thrown for 3 AP. 20 damage within 0-5ft, 14 damage within 10-15ft, 8 damage within 20-25ft of the blast.",
       "iconPath": "res://data/assets/items/placeholder.png",
       "shape": ["X"],
       "stackable": true
